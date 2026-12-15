@@ -1,0 +1,27 @@
+# RVDNet 视频去雪 Demo —— 推理依赖
+#
+# 需要 Python >= 3.10（gradio 5/6 的要求）
+# 安装：pip install -r requirements.txt
+# 实测环境：Windows 11 / Python 3.10.20 / CUDA 11.8 / RTX 4060 Laptop 8GB
+#   已测试版本：torch 2.7.1+cu118 / torchvision 0.22.1+cu118 /
+#               numpy 1.26.4 / pillow 12.2.0 / gradio 6.20.0
+#
+# 注意：PyPI 上 Windows 的 torch 默认是 CPU 版。要用 GPU，请先按显卡驱动
+# 从官方源安装 CUDA 版（下面的 pip 会检测到已安装而跳过）：
+#   pip install torch==2.7.1 torchvision==0.22.1 --index-url https://download.pytorch.org/whl/cu118
+# 其它 CUDA 版本把 cu118 换成 cu121 / cu124 即可。
+
+# --- 深度学习框架（torchvision 是 code/models/__init__.py 的硬依赖） ---
+torch>=2.1
+torchvision>=0.16
+
+# --- 基础库 ---
+numpy>=1.23,<3
+pillow>=9.0
+
+# --- 网页界面（app_gradio.py 需要；只用命令行可不装） ---
+gradio>=5.0,<7.0
+
+# --- 非 pip 的系统依赖 ---
+# ffmpeg / ffprobe 必须在 PATH 中（实测 ffmpeg 8.1），用于视频解码、编码和音轨拷贝。
+# Windows 可从这里下载：https://www.gyan.dev/ffmpeg/builds/
